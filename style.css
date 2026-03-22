@@ -1,0 +1,187 @@
+:root { --gold: #d4af37; --dark: #000; --gray: #1a1a1a; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
+body { font-family: 'Poppins', sans-serif; background: var(--dark); color: rgb(248, 247, 247); overflow-x: hidden; }
+
+/* --- Navbar --- */
+.navbar { padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; background: var(--dark); border-bottom: 1px solid #111; position: sticky; top: 0; z-index: 1000; height: 60px; }
+.logo { font-size: 0.9rem; font-weight: 800; cursor: pointer; }
+.logo span { color: var(--gold); }
+
+/* Icono de Engranaje Dorado */
+.btn-admin-icon { background: none; border: none; cursor: pointer; padding: 8px; display: flex; align-items: center; justify-content: center; outline: none; }
+.gear-icon { 
+    font-size: 1.4rem; 
+    color: var(--gold) !important; 
+    display: inline-block; 
+    transition: transform 0.6s; 
+    text-shadow: 0 0 8px rgba(212, 175, 55, 0.4); 
+}
+.btn-admin-icon:active .gear-icon { transform: rotate(180deg) scale(0.9); color: #fff; }
+
+/* --- Menú Categorías --- */
+.nav-superior { display: flex; background: #050505; border-bottom: 1px solid #111; position: sticky; top: 60px; z-index: 999; justify-content: center; gap: 25px; }
+.dropdown { position: relative; }
+.dropbtn { background: none; color: #777; padding: 15px 5px; font-size: 0.65rem; border: none; font-weight: 800; text-transform: uppercase; cursor: pointer; letter-spacing: 1px; }
+.dropdown-content { display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background: #0a0a0a; width: 150px; border: 1px solid var(--gray); border-radius: 0 0 8px 8px; box-shadow: 0 8px 20px rgba(0,0,0,0.8); }
+.dropdown-content button { color: #999; padding: 12px; display: block; width: 100%; background: none; border: none; border-bottom: 1px solid #111; text-align: center; font-size: 0.6rem; text-transform: uppercase; }
+.dropdown:hover .dropdown-content { display: block; }
+
+/* --- Portada (Logo Grande) --- */
+
+.portada-container { 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    min-height: 60vh; 
+    text-align: center; 
+    padding: 20px; 
+}
+
+/* LOGO MÁS ARRIBA Y AMPLIO */
+.logo-portada { 
+    width: 450px; 
+    height: 300px; 
+    object-fit: contain; 
+    margin-top: -60px; /* <--- Esto "empuja" el logo hacia arriba */
+    margin-bottom: 15px; 
+    filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.2)); 
+    transition: transform 0.3s ease;
+}
+
+/* Ajuste para que en el celular no choque con el menú de arriba */
+@media (max-width: 600px) {
+    .logo-portada {
+        width: 90%;
+        height: auto;
+        margin-top: -30px; 
+    }
+}
+
+.gold-text { 
+    color: var(--gold); 
+    font-size: 0.8rem; 
+    letter-spacing: 4px; 
+    text-transform: uppercase; 
+    font-weight: 300; 
+}
+
+
+/* --- Grid Productos (Imágenes más grandes) --- */
+.products-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 15px; }
+@media (min-width: 600px) { .products-container { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); } }
+
+.product-card { background: #080808; border-radius: 8px; overflow: hidden; border: 1px solid var(--gray); display: flex; flex-direction: column; position: relative; }
+
+/* Aumentado de 100px a 180px para mejor visualización */
+.product-img-v2 { width: 100%; height: 180px; object-fit: cover; display: block; cursor: pointer; }
+
+/* Talla sobre la imagen */
+.talla-badge { position: absolute; top: 5px; left: 5px; background: rgba(0, 0, 0, 0.7); color: var(--gold); font-size: 0.5rem; font-weight: 800; padding: 2px 6px; border-radius: 4px; border: 1px solid var(--gold); text-transform: uppercase; pointer-events: none; }
+
+.product-info { padding: 8px 4px; text-align: center; display: flex; flex-direction: column; gap: 3px; }
+.product-info h4 { font-size: 0.55rem; color: #888; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.5px; }
+.price-tag { color: var(--gold); font-weight: 800; font-size: 0.75rem; }
+
+/* Botón COMPRAR Dorado debajo de la prenda */
+.btn-add-inline { 
+    background: none !important; border: none !important; color: var(--gold) !important; 
+    width: 100%; padding: 5px 0; font-size: 0.6rem; font-weight: 700; 
+    text-transform: uppercase; letter-spacing: 2px; cursor: pointer; transition: 0.3s; 
+}
+.btn-add-inline:active { color: #fff !important; transform: scale(0.95); }
+
+/* --- Botones de Acción Dorados (Modal Detalle) --- */
+.btn-modal-action { width: 100%; padding: 14px; margin-bottom: 10px; border-radius: 8px; font-weight: 800; font-size: 0.75rem; border: none; text-transform: uppercase; cursor: pointer; transition: 0.3s; background: var(--gold) !important; color: black !important; }
+.btn-modal-action:active { background: white !important; transform: scale(0.96); }
+
+/* --- Botón Eliminar Admin (Rojo) --- */
+.btn-delete-admin { position: absolute; top: 5px; right: 5px; background: #ff0000 !important; color: white !important; border: none; border-radius: 50%; width: 24px; height: 24px; z-index: 100; font-size: 0.7rem; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.5); }
+
+/* --- Botones Flotantes (Todos Dorados) --- */
+.floating-container { position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 15px; z-index: 3000; }
+.fab-btn { width: 55px; height: 55px; background: var(--gold) !important; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(0,0,0,0.5); cursor: pointer; transition: 0.3s; text-decoration: none; position: relative; border: none; }
+.fab-btn:active { transform: scale(0.9); }
+
+#cart-count { position: absolute; top: 2px; right: 2px; background: #fff; color: #000; font-size: 0.65rem; font-weight: 900; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid #000; }
+
+/* --- Modales y Carrito --- */
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 5000; display: none; align-items: center; justify-content: center; }
+.modal-prenda-detalle { width: 85%; max-width: 310px; background: #000; border-radius: 12px; overflow: hidden; position: relative; border: 1px solid var(--gray); }
+#img-ampliada { width: 100%; height: 280px; object-fit: cover; }
+
+.cart-sidebar { position: fixed; top: 0; right: -100%; width: 280px; height: 100%; background: #000; z-index: 4000; transition: 0.3s; border-left: 1px solid #111; padding: 15px; }
+.cart-sidebar.active { right: 0; }
+
+.btn-whatsapp { background: var(--gold) !important; color: black !important; width: 100%; padding: 15px; border: none; border-radius: 8px; font-weight: 800; text-transform: uppercase; }
+.hidden { display: none !important; }
+
+
+
+
+
+
+/* BOTONES FLOTANTES MÁS PEQUEÑOS */
+.fab-btn {
+    width: 40px;          /* Antes probablemente era 50px o 60px */
+    height: 40px;         /* Ajustamos altura igual al ancho */
+    background-color: var(--gold); /* O el color que tengas de fondo */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;  /* Espacio entre botones */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+/* Reducimos el tamaño de los íconos dentro de los botones */
+.fab-btn svg {
+    width: 18px;          /* Bajamos de 22px a 18px */
+    height: 18px;
+}
+
+/* Ajuste para el contador del carrito para que no tape el botón pequeño */
+#cart-count {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background: #ff0000;
+    color: white;
+    font-size: 0.6rem;    /* Fuente más pequeña */
+    padding: 2px 5px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+/* Efecto al tocarlo */
+.fab-btn:active {
+    transform: scale(0.9);
+}
+
+/* Si tienes un contenedor principal para estos botones */
+.floating-container {
+    bottom: 15px;         /* Un poco más cerca del borde inferior */
+    right: 15px;          /* Un poco más cerca del borde derecho */
+}
+
+
+
+
+
+
+/* Fuerza el cierre del menú para evitar el bugeo en móviles */
+.dropdown-content {
+    display: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: none !important; /* Evita que el menú "flote" al desaparecer */
+}
+
+/* Solo se muestra si no tiene la propiedad inline de display:none que ponemos en JS */
+.dropdown:hover .dropdown-content {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+}
